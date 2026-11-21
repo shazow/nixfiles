@@ -19,7 +19,7 @@ update-homemanager:
 	home-manager switch --flake .
 
 update-flatpak:
-	flatpak update --appstream && flatpak update && flatpak uninstall --unused
+	flatpak update -y --appstream && flatpak update -y && flatpak uninstall --unused
 
 outdated: sync
 	# TODO: sudo nixos-rebuild dry-build --upgrade
