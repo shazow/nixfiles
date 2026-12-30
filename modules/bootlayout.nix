@@ -43,7 +43,7 @@ in
 
     swapDevices = mkOption {
       type = types.listOf types.attrs;
-      default = [ "/dev/mapper/cryptswap" ];
+      default = [ { device = "/dev/mapper/cryptswap"; } ];
     };
 
     graphical = mkEnableOption "Enable Plymouth boot theme and silent mode";
