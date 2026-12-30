@@ -2,10 +2,10 @@
 # transformers. (:
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.7.0";
     nixos-hardware.url = "github:nixos/nixos-hardware";
@@ -13,8 +13,8 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     # Wayland desktop overlays
-    niri-flake.url = "github:sodiboo/niri-flake";
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    niri-flake.url = "github:epireyn/niri-flake";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
     nixvim.url = "github:nix-community/nixvim";
