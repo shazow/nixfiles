@@ -147,6 +147,13 @@
   services.printing.enable = true;
   services.printing.drivers = [ pkgs.brlaser ];
 
+  # FIXME: Remove once https://github.com/NixOS/nixpkgs/pull/602405 lands
+  environment.etc."geoclue/conf.d/90-ip.conf".text = ''
+    [ip]
+    enable=true
+    method=ichnaea
+  '';
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
