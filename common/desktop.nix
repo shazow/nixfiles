@@ -122,7 +122,7 @@
   users.users.${primaryUsername} = {
     isNormalUser = true;
     home = "/home/${primaryUsername}";
-    extraGroups = [ "wheel" "sudoers" "audio" "video" "disk" "networkmanager" "plugdev" "dialout" "docker" "i2c" "kvm" "libvirt" ];
+    extraGroups = [ "wheel" "sudoers" "audio" "video" "networkmanager" "plugdev" "dialout" "docker" "i2c" "kvm" "libvirt" ];
     uid = 1000;
     initialHashedPassword = initialHashedPassword;
   };
