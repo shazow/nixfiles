@@ -29,7 +29,10 @@ in
       Mount a full disk encryption setup using BTRFS, encrypted swap device, and a /boot/efi device.
     '';
 
-    luksDevices = toplevel.options.boot.initrd.luks.devices;
+    luksDevices = mkOption {
+      type = types.attrsOf (types.attrsOf types.anything);
+      default = { };
+    };
 
     efiDevice = mkOption {
       type = types.str;
