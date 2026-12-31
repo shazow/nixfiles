@@ -122,7 +122,7 @@
   users.users.${primaryUsername} = {
     isNormalUser = true;
     home = "/home/${primaryUsername}";
-    extraGroups = [ "wheel" "sudoers" "audio" "video" "disk" "networkmanager" "plugdev" "dialout" "docker" "i2c" "kvm" "libvirt" ];
+    extraGroups = [ "wheel" "sudoers" "audio" "video" "networkmanager" "plugdev" "dialout" "docker" "i2c" "kvm" "libvirt" ];
     uid = 1000;
     initialHashedPassword = initialHashedPassword;
   };
@@ -151,9 +151,9 @@
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
-    publish = {
-      enable = lib.mkDefault true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = lib.mkDefault false;
+      publish-addresses = true;
     };
   };
 

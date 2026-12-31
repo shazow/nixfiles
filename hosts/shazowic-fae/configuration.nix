@@ -81,7 +81,7 @@
   ];
 
   networking.hostName = "shazowic-fae";
-  services.avahi.publish.enable = false; # Discover other devices without advertising this host.
+  services.avahi.settings.publish.disable-publishing = true; # Discover other devices without advertising this host.
 
   networking.networkmanager.connectionConfig = {
     "ipv4.dhcp-send-hostname" = false;
