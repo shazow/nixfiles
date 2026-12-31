@@ -104,8 +104,8 @@ with config.lib.niri.actions; {
     "Mod+Alt+space".action = spawn "${fuzzel-emoji}";
 
     # Clipboard
-    "Mod+Shift+v".action = spawn "sh" "-c" "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy";
-    "Mod+Shift+d".action = spawn "sh" "-c" "cliphist list | fuzzel --dmenu | cliphist delete && notify-send 'Deleted clipboard item'";
+    "Mod+Shift+v".action = spawn "sh" "-c" "cliphist list | fuzzel --namespace=cliphist --dmenu | cliphist decode | wl-copy";
+    "Mod+Shift+d".action = spawn "sh" "-c" "cliphist list | fuzzel --namespace=cliphist --dmenu | cliphist delete && notify-send 'Deleted clipboard item'";
 
     # Terminal
     "Mod+Return".action = spawn term;
@@ -236,10 +236,27 @@ with config.lib.niri.actions; {
         relative-to = "bottom-right";
       };
     }
-    # TODO: Add block-out-from = "screen-capture" for bitwarden and clipboard
+    {
+      matches = [
+        { app-id = "(?i)^bitwarden(-desktop)?$"; }
+        { app-id = "(?i)^com[.]bitwarden[.](desktop|bitwarden)$"; }
+      ];
+      block-out-from = "screen-capture";
+    }
     # {
     #   matches = [ { app-id = "org.wezfurlong.wezterm"; } ];
     # }
+  ];
+
+  layer-rules = [
+    {
+      matches = [
+        { namespace = "^cliphist$"; }
+        # Ironbar's clipboard popup belongs to the bar's layer.
+        { namespace = "^ironbar$"; }
+      ];
+      block-out-from = "screen-capture";
+    }
   ];
 
   debug = {
